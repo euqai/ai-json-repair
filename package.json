@@ -1,0 +1,51 @@
+{
+  "name": "ai-json-repair",
+  "version": "1.0.0",
+  "description": "Local-first JSON repair for LLM outputs with automatic sovereign AI escalation via euqai.",
+  "keywords": [
+    "json",
+    "json-repair",
+    "llm",
+    "ai",
+    "structured-output",
+    "parser",
+    "euqai",
+    "deepseek",
+    "mistral"
+  ],
+  "license": "MIT",
+  "author": "euqai bv <info@euqai.eu>",
+  "homepage": "https://euqai.eu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/euqai/ai-json-repair.git"
+  },
+  "bugs": {
+    "url": "https://github.com/euqai/ai-json-repair/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./lib/index.js",
+  "module": "./lib/index.mjs",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "files": [
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "jsonrepair": "^3.15.0"
+  }
+}
