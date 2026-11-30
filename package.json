@@ -10,6 +10,8 @@
     "structured-output",
     "parser",
     "euqai",
+    "openai",
+    "anthropic",
     "deepseek",
     "mistral"
   ],
