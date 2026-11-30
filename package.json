@@ -1,5 +1,5 @@
 {
-  "name": "ai-json-repair",
+  "name": "euqai-json-repair",
   "version": "1.0.0",
   "description": "Local-first JSON repair for LLM outputs with automatic sovereign AI escalation via euqai.",
   "keywords": [
