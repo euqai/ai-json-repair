@@ -117,6 +117,40 @@ test('Stage 4: escalates mid-token truncation to remote fetch with COMMUNITY_KEY
         }
       }
     );
+
+  test('Stage 1: preserves ``` inside JSON string values and ignores apostrophes in leading prose', async () => {
+  const raw = `Here's the payload:\n\`\`\`json\n{\n  // keep URL and inner fences intact\n  "url": "https://euqai.eu/docs",\n  "snippet": "\`\`\`js\\nconsole.log(1)\\n\`\`\`"\n}\n\`\`\``;
+  const res = await parseAiJsonDetailed(raw, { silent: true });
+  assert.deepEqual(res.data, {
+    url: 'https://euqai.eu/docs',
+    snippet: '```js\nconsole.log(1)\n```'
+  });
+  assert.equal(res.diagnostics.stripped_comments, true);
+  assert.equal(res.diagnostics.stripped_markdown_fences, true);
+});
+
+test('Stage 2: ignores leading/trailing prose and stray {notes} without triggering remote AI', async () => {
+  const raw = `Here's a {draft note} before the data:\n{"status": "ok", "count": 2}\nHope this helps!`;
+  const res = await parseAiJsonDetailed(raw, { silent: true });
+  assert.deepEqual(res.data, { status: 'ok', count: 2 });
+  assert.equal(res.repairType, 'ast_patch');
+  assert.equal(res.warning, null);
+});
+
+test('Stage 2 (offlineOnly): repairs truncated JSON preceded by conversational prose', async () => {
+  const raw = `Sure, here is the output:\n{"order_id": 10294, "name": "Gadg`;
+  const res = await parseAiJsonDetailed(raw, { offlineOnly: true, silent: true });
+  assert.equal(res.data.order_id, 10294);
+  assert.equal(res.warning, 'TOKEN_EXHAUSTION_TRUNCATED');
+  assert.equal(res.diagnostics.truncated, true);
+});
+
+test('Stage 2 (offlineOnly): rejects plain conversational refusal prose instead of wrapping as JSON string', async () => {
+  await assert.rejects(
+    () => parseAiJson('Sorry, I cannot assist with that request.', { offlineOnly: true, silent: true }),
+    (err) => err instanceof JsonRepairError && err.code === 'UNREPAIRABLE_OFFLINE'
+  );
+});  
   };
 
   try {
